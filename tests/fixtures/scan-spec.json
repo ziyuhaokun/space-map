@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "description": "Shared scan fixture. Keep this file byte-identical in space-map and space-map-rust. Set SPACE_MAP_FIXTURE to run both suites against one canonical copy.",
+  "files": [
+    { "path": "a.txt", "size": 100 },
+    { "path": "sub/b.bin", "size": 2000 },
+    { "path": "sub/c.txt", "size": 300 }
+  ],
+  "directories": ["empty"],
+  "generated": {
+    "directory": "many",
+    "prefix": "f",
+    "count": 80,
+    "first_size": 101,
+    "size_step": 1
+  },
+  "expected": {
+    "root_size_bytes": 13640,
+    "root_file_count": 83,
+    "root_directory_count": 3,
+    "root_child_count": 4,
+    "sub_size_bytes": 2300,
+    "sub_file_count": 2,
+    "many_size_bytes": 11240,
+    "many_file_count": 80,
+    "many_child_count": 64,
+    "virtual_group_aggregated": 17,
+    "virtual_group_size_bytes": 1853,
+    "top_files": [
+      { "name": "b.bin", "size": 2000 },
+      { "name": "c.txt", "size": 300 },
+      { "name": "f79.bin", "size": 180 },
+      { "name": "f78.bin", "size": 179 },
+      { "name": "f77.bin", "size": 178 }
+    ]
+  }
+}
